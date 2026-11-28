@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Impressum | Fabian Engeln"
+  description="Legal disclosure (Impressum) pursuant to § 5 DDG and § 18 MStV for fabianengeln.com."
+>
+  <section class="bg-obsidian-hero pt-36 pb-14">
+    <div class="mx-auto max-w-[780px] px-6">
+      <a href="/" class="inline-block text-sm font-medium text-[#9A9EAA] hover:text-white">
+        &larr; Back to home
+      </a>
+      <span class="mt-6 block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-emerald-hi">
+        LEGAL
+      </span>
+      <h1 class="mt-3 text-[36px] font-medium tracking-[-0.03em] text-white sm:text-[46px]">
+        Impressum
+      </h1>
+      <p class="mt-3 text-base text-[#A5A8B2]">
+        Legal disclosure according to German law (&sect; 5 DDG and &sect; 18 Abs. 2 MStV).
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-chalk py-12 pb-24 text-ink">
+    <div class="mx-auto max-w-[780px] px-6">
+      <div class="prose-article">
+        <h2>Information pursuant to &sect; 5 DDG</h2>
+        <p>
+          <strong>Responsible for this website:</strong><br />
+          Fabian Engeln<br />
+          Lothringestr. 45<br />
+          45259 Essen<br />
+          Germany
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Email: <a href="mailto:mail@fabianengeln.com">mail@fabianengeln.com</a><br />
+          Contact form: <a href="/#contact">fabianengeln.com/#contact</a><br />
+          LinkedIn: <a href={SITE.linkedinUrl} target="_blank" rel="noopener">linkedin.com/in/fabianengeln</a>
+        </p>
+
+        <h2>Responsible for Editorial Content pursuant to &sect; 18 Abs. 2 MStV</h2>
+        <p>
+          Fabian Engeln<br />
+          Lothringestr. 45<br />
+          45259 Essen<br />
+          Germany
+        </p>
+
+        <h2>Editorial &amp; Employer Independence Notice</h2>
+        <p>
+          This is a personal website operated by Fabian Engeln. All articles, tools, and frameworks published here reflect personal observations and publicly available information. {SITE.disclaimer}
+        </p>
+
+        <h2>Liability for External Links</h2>
+        <p>
+          This website contains links to external third-party websites over whose content I have no control. Therefore, I cannot assume liability for external content. The respective provider or operator of linked pages is always responsible for their content.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

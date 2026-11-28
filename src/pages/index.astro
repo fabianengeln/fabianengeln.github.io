@@ -1,0 +1,434 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  CORE_STACK,
+  EXPERIENCE,
+  FOCUS_AREAS,
+  LINKEDIN_POSTS,
+  PROOF_METRICS,
+  SITE,
+} from '../data/site';
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <!-- BAND 1: Dark Obsidian Hero -->
+  <section class="bg-obsidian-hero relative overflow-hidden pt-36 pb-20 sm:pt-44 sm:pb-28">
+    <div class="mx-auto max-w-[1120px] px-6 text-center">
+      <div class="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-[#D2D4DC]">
+        <span class="relative flex h-2 w-2" aria-hidden="true">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-hi"></span>
+        </span>
+        <span class="font-mono tracking-wider uppercase">AI &times; Commerce &times; Growth</span>
+      </div>
+
+      <h1 class="mx-auto mt-7 max-w-[18ch] text-[42px] font-medium leading-[1.05] tracking-[-0.035em] text-[#F5F5F7] sm:text-[64px]">
+        Commerce architecture meets <span class="serif-accent text-white">AI and experimentation.</span>
+      </h1>
+
+      <p class="mx-auto mt-6 max-w-[52ch] text-base leading-relaxed text-[#A5A8B2] sm:text-lg">
+        Fabian Engeln. Solution Engineer and Technical Architect at Shopify, writing on product discovery, CRO, and operator workflows.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+        <a
+          href={SITE.linkedinUrl}
+          target="_blank"
+          rel="noopener"
+          class="btn-emerald inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px]"
+        >
+          <span>Connect on LinkedIn</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a
+          href="#contact"
+          class="inline-flex items-center rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-[15px] font-medium text-[#EAECEF] transition-colors hover:border-white/30 hover:bg-white/[0.08]"
+        >
+          Start a conversation
+        </a>
+      </div>
+
+      <!-- Corner-Bracket Proof Strip -->
+      <div class="mt-16 grid gap-4 text-left sm:mt-20 sm:grid-cols-2 lg:grid-cols-4">
+        {PROOF_METRICS.map((item) => (
+          <div class="corner-card">
+            <span class="c-tl" aria-hidden="true"></span>
+            <span class="c-tr" aria-hidden="true"></span>
+            <span class="c-bl" aria-hidden="true"></span>
+            <span class="c-br" aria-hidden="true"></span>
+            <span class="block font-mono text-[11px] uppercase tracking-wider text-[#7F8390]">
+              {item.label}
+            </span>
+            <span class="mt-2 block text-[30px] font-semibold leading-none tracking-[-0.03em] text-white sm:text-[34px]">
+              {item.value}
+            </span>
+            <p class="mt-2.5 text-[13.5px] leading-relaxed text-[#9A9EAA]">
+              {item.detail}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 2: Light Editorial Manifesto + Monochrome Portrait + 4 Focus Bento Cards -->
+  <section id="focus" class="relative bg-chalk py-24 text-ink sm:py-32">
+    <div class="pointer-events-none absolute inset-x-0 top-0 flex justify-center">
+      <div class="-translate-y-1/2 rounded-full border border-black/10 bg-white px-4 py-1.5 text-xs font-medium text-ink shadow-[0_6px_20px_rgba(0,0,0,0.08)]">
+        Perspective &amp; focus
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-[1120px] px-6">
+      <!-- Asymmetric Editorial Bio + B&W Portrait -->
+      <div class="reveal grid items-center gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
+        <div class="mx-auto w-full max-w-[360px] lg:mx-0">
+          <div class="overflow-hidden rounded-[24px] border border-black/[0.08] bg-gradient-to-b from-[#EDEDEA] to-[#E0E0DC] shadow-[0_18px_50px_rgba(11,12,14,0.08)]">
+            <div class="px-4 pt-5">
+              <img
+                src="/images/fabian-engeln-profile-picture.jpg"
+                alt="Monochrome portrait of Fabian Engeln"
+                width="600"
+                height="600"
+                class="aspect-square w-full object-cover object-top grayscale contrast-[1.12] mix-blend-multiply"
+              />
+            </div>
+            <div class="flex items-center justify-between border-t border-black/[0.07] bg-white/85 px-5 py-3.5 backdrop-blur-xs">
+              <span class="text-[13px] font-semibold text-ink">Fabian Engeln</span>
+              <span class="font-mono text-[11px] text-muted">Rhine-Main, DE</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-emerald-deep">
+            01 / POINT OF VIEW
+          </span>
+          <h2 class="mt-3 text-[34px] font-medium leading-[1.1] tracking-[-0.03em] text-ink sm:text-[48px]">
+            Better storefronts come from <span class="serif-accent">clearer buying decisions.</span>
+          </h2>
+          <p class="mt-5 max-w-[58ch] text-[17px] leading-[1.68] text-body">
+            Growing brands plateau around five to twenty million euros when shoppers and AI assistants hit the same wall: buried product specs, noisy filters, and tests judged on shallow clicks.
+          </p>
+          <p class="mt-4 max-w-[58ch] text-[17px] leading-[1.68] text-body">
+            My work connects onsite search, structured product data, commercial experimentation, and multi-agent AI research so teams act on verifiable customer evidence.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4-Card Elevated Bento Grid -->
+      <div class="mt-16 grid gap-5 md:grid-cols-2">
+        {FOCUS_AREAS.map((area) => (
+          <article class="reveal relative overflow-hidden rounded-[20px] border border-black/[0.08] bg-white p-7 shadow-[0_2px_14px_rgba(11,12,14,0.03)] transition-all hover:border-black/20 hover:shadow-[0_12px_32px_rgba(11,12,14,0.07)] sm:p-8">
+            <span
+              class="pointer-events-none absolute right-6 top-5 font-mono text-[38px] font-semibold leading-none tracking-tight text-black/[0.06]"
+              aria-hidden="true"
+            >
+              {area.index}
+            </span>
+            <h3 class="pr-12 text-[22px] font-semibold tracking-[-0.02em] text-ink">
+              {area.title}
+            </h3>
+            <p class="mt-3 text-[15.5px] leading-relaxed text-body">
+              {area.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 3: Dark Obsidian Selected Writing -->
+  <section id="writing" class="bg-obsidian-band relative py-24 sm:py-32">
+    <div class="pointer-events-none absolute inset-x-0 top-0 flex justify-center">
+      <div class="-translate-y-1/2 rounded-full border border-white/14 bg-[#171920] px-4 py-1.5 text-xs font-medium text-[#E4E6EC] shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+        Selected writing
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-[1120px] px-6">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-emerald-hi">
+          02 / NOTES &amp; BREAKDOWNS
+        </span>
+        <h2 class="mt-3 text-[34px] font-medium leading-[1.1] tracking-[-0.03em] text-[#F5F5F7] sm:text-[48px]">
+          Notes on <span class="serif-accent text-white">what actually works.</span>
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-[#9A9EAA] sm:text-[17px]">
+          Recent LinkedIn breakdowns on Shopify Rollouts, AI-assisted storefront audits, and commercial experimentation.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-5 md:grid-cols-2">
+        {LINKEDIN_POSTS.map((post) => (
+          <a
+            href={post.url}
+            target="_blank"
+            rel="noopener"
+            class="reveal group flex flex-col rounded-[20px] border border-white/[0.09] bg-obsidian-card p-7 transition-all hover:-translate-y-0.5 hover:border-emerald/45 hover:bg-obsidian-hover sm:p-8"
+          >
+            <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#7D818E]">
+              {post.tag}
+            </span>
+            <h3 class="mt-3 text-[21px] font-semibold tracking-[-0.02em] text-white group-hover:text-emerald-hi">
+              {post.title}
+            </h3>
+            <p class="mt-3 flex-1 text-[15px] leading-relaxed text-[#A5A8B2]">
+              {post.summary}
+            </p>
+            <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-emerald-hi">
+              <span>Read on LinkedIn</span>
+              <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-10 text-center">
+        <a
+          href={SITE.linkedinUrl}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-[#E4E6EC] transition-colors hover:border-white/30 hover:bg-white/[0.07]"
+        >
+          <span>Follow all posts on LinkedIn</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 4: Light Track Record -->
+  <section id="background" class="relative bg-chalk py-24 text-ink sm:py-32">
+    <div class="pointer-events-none absolute inset-x-0 top-0 flex justify-center">
+      <div class="-translate-y-1/2 rounded-full border border-black/10 bg-white px-4 py-1.5 text-xs font-medium text-ink shadow-[0_6px_20px_rgba(0,0,0,0.08)]">
+        Track record
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-[1120px] px-6">
+      <div class="reveal max-w-2xl">
+        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-emerald-deep">
+          03 / EXPERIENCE
+        </span>
+        <h2 class="mt-3 text-[34px] font-medium leading-[1.1] tracking-[-0.03em] text-ink sm:text-[48px]">
+          A decade building <span class="serif-accent">commerce systems.</span>
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-4">
+        {EXPERIENCE.map((item) => (
+          <div class="reveal grid gap-3 rounded-[20px] border border-black/[0.08] bg-white p-6 sm:p-8 md:grid-cols-[190px_1fr] md:gap-8">
+            <div class="font-mono text-[13px] font-medium text-muted md:pt-1.5">
+              {item.period}
+            </div>
+            <div>
+              <h3 class="text-[22px] font-semibold tracking-[-0.02em] text-ink">
+                {item.company}
+              </h3>
+              <p class="mt-1 text-sm font-semibold text-emerald-deep">
+                {item.role}
+              </p>
+              <p class="mt-3 max-w-[68ch] text-[15.5px] leading-relaxed text-body">
+                {item.summary}{item.caseStudy && (
+                  <>
+                    {' '}
+                    <a
+                      href={item.caseStudy.url}
+                      target="_blank"
+                      rel="noopener"
+                      class="text-ink underline decoration-emerald/60 underline-offset-3 hover:text-emerald-deep"
+                    >{item.caseStudy.label}</a>.
+                  </>
+                )}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="reveal mt-10 flex flex-wrap items-center gap-2">
+        <span class="mr-2 font-mono text-[11px] uppercase tracking-widest text-muted">
+          Core stack
+        </span>
+        {CORE_STACK.map((tech) => (
+          <span class="rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-[13px] font-medium text-ink">
+            {tech}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 5: Dark Obsidian Inline Contact -->
+  <section id="contact" class="bg-obsidian-hero relative py-24 sm:py-32">
+    <div class="pointer-events-none absolute inset-x-0 top-0 flex justify-center">
+      <div class="-translate-y-1/2 rounded-full border border-white/14 bg-[#171920] px-4 py-1.5 text-xs font-medium text-[#E4E6EC] shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+        Conversation
+      </div>
+    </div>
+
+    <div class="mx-auto grid max-w-[1120px] items-start gap-12 px-6 lg:grid-cols-[0.88fr_1.12fr]">
+      <div class="reveal">
+        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-emerald-hi">
+          04 / CONTACT
+        </span>
+        <h2 class="mt-3 text-[36px] font-medium leading-[1.08] tracking-[-0.03em] text-[#F5F5F7] sm:text-[50px]">
+          Start a <span class="serif-accent text-white">conversation.</span>
+        </h2>
+        <p class="mt-4 max-w-[44ch] text-base leading-relaxed text-[#A5A8B2]">
+          Reach out for commerce architecture discussions, product discovery, experimentation, or speaking inquiries.
+        </p>
+
+        <div class="mt-8 space-y-5 border-t border-white/10 pt-7">
+          <div>
+            <span class="block font-mono text-[11px] uppercase tracking-wider text-[#7D818E]">
+              LinkedIn
+            </span>
+            <a
+              href={SITE.linkedinUrl}
+              target="_blank"
+              rel="noopener"
+              class="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-hi hover:underline"
+            >
+              <span>linkedin.com/in/fabianengeln</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+          <div>
+            <span class="block font-mono text-[11px] uppercase tracking-wider text-[#7D818E]">
+              Location
+            </span>
+            <span class="mt-1 block text-sm text-[#E4E6EC]">{SITE.location}</span>
+          </div>
+        </div>
+
+        <p class="mt-7 max-w-[46ch] text-xs leading-relaxed text-[#7A7E8B]">
+          {SITE.disclaimer}
+        </p>
+      </div>
+
+      <div class="reveal rounded-[20px] border border-white/12 bg-obsidian-card p-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-8">
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate class="space-y-4">
+          <input type="hidden" name="access_key" value={SITE.web3formsKey} />
+          <input type="hidden" name="subject" value="New message from fabianengeln.com" />
+          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" />
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="name" class="block text-xs font-medium text-[#D2D4DC]">Full Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Your name"
+                required
+                class="mt-1.5 w-full rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-[#6E7280] focus:border-emerald focus:bg-white/[0.06] focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="email" class="block text-xs font-medium text-[#D2D4DC]">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="name@company.com"
+                required
+                class="mt-1.5 w-full rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-[#6E7280] focus:border-emerald focus:bg-white/[0.06] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="phone" class="block text-xs font-medium text-[#D2D4DC]">
+              Phone Number <span class="text-[#7D818E]">(optional)</span>
+            </label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="+49 ..."
+              class="mt-1.5 w-full rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-[#6E7280] focus:border-emerald focus:bg-white/[0.06] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="message" class="block text-xs font-medium text-[#D2D4DC]">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              placeholder="What would you like to discuss?"
+              required
+              class="mt-1.5 w-full rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-[#6E7280] focus:border-emerald focus:bg-white/[0.06] focus:outline-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="btn-emerald w-full cursor-pointer rounded-full px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Send Message &rarr;
+          </button>
+
+          <p class="text-xs text-[#7D818E]">
+            Processed via Web3Forms solely to reply to your message. See the{' '}
+            <a href="/privacy-policy/" class="text-[#D2D4DC] underline hover:text-white">Privacy Policy</a>.
+          </p>
+
+          <div id="form-status" class="hidden rounded-xl p-3.5 text-sm font-medium" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('form-status');
+
+  if (form && statusEl) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+      if (!submitBtn) return;
+      const originalLabel = submitBtn.textContent || 'Send Message';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusEl.className = 'hidden rounded-xl p-3.5 text-sm font-medium';
+      statusEl.textContent = '';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+          statusEl.className = 'rounded-xl border border-emerald/35 bg-emerald/15 p-3.5 text-sm font-medium text-emerald-hi';
+          statusEl.textContent = 'Thanks for your message. I will reply as soon as possible.';
+          form.reset();
+        } else {
+          statusEl.className = 'rounded-xl border border-rose-400/35 bg-rose-500/15 p-3.5 text-sm font-medium text-rose-200';
+          statusEl.textContent =
+            data.message || 'Could not send your message. Please try again or connect on LinkedIn.';
+        }
+      } catch {
+        statusEl.className = 'rounded-xl border border-rose-400/35 bg-rose-500/15 p-3.5 text-sm font-medium text-rose-200';
+        statusEl.textContent = 'Network error while sending. Please try again or reach out via LinkedIn.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+    });
+  }
+</script>

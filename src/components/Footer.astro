@@ -1,0 +1,43 @@
+---
+import { SITE } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-white/10 bg-obsidian py-12 text-[#9EA2AE]">
+  <div class="mx-auto max-w-[1120px] px-6">
+    <div class="flex flex-col justify-between gap-8 border-b border-white/10 pb-8 md:flex-row md:items-end">
+      <div>
+        <a href="/" class="inline-flex items-center gap-2.5 text-base font-semibold text-white">
+          <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white text-[11px] font-bold text-obsidian">
+            FE
+          </span>
+          <span>Fabian Engeln</span>
+        </a>
+        <p class="mt-3 max-w-[50ch] text-xs leading-relaxed text-[#7E828E]">
+          {SITE.disclaimer}
+        </p>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px]" aria-label="Footer navigation">
+        <a href={SITE.linkedinUrl} target="_blank" rel="noopener" class="text-[#D2D4DC] hover:text-white">
+          LinkedIn
+        </a>
+        <a href="/blog/" class="text-[#9EA2AE] hover:text-white">
+          Writing Archive
+        </a>
+        <a href="/impressum/" class="text-[#9EA2AE] hover:text-white">
+          Impressum
+        </a>
+        <a href="/privacy-policy/" class="text-[#9EA2AE] hover:text-white">
+          Privacy Policy
+        </a>
+      </nav>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-[#6F737E]">
+      <p>&copy; {year} Fabian Engeln &middot; {SITE.location}</p>
+      <p>Self-hosted fonts. No tracking cookies.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+---
+
+<BaseLayout
+  title="Writing Archive | Fabian Engeln"
+  description="Archived technical essays and practical guides (2020–2022) on product discovery, onsite search, conversion experimentation, and web analytics."
+>
+  <section class="bg-obsidian-hero pt-36 pb-16">
+    <div class="mx-auto max-w-[1120px] px-6">
+      <a href="/" class="inline-block text-sm font-medium text-[#9A9EAA] hover:text-white">
+        &larr; Back to home
+      </a>
+      <span class="mt-6 block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-emerald-hi">
+        TECHNICAL ARCHIVE (2020–2022)
+      </span>
+      <h1 class="mt-3 text-[38px] font-medium tracking-[-0.03em] text-white sm:text-[52px]">
+        Writing <span class="serif-accent">archive.</span>
+      </h1>
+      <p class="mt-3 max-w-[60ch] text-base text-[#A5A8B2] sm:text-lg">
+        Earlier essays and implementation guides on product discovery, onsite search, conversion optimisation, and web analytics.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-chalk py-14 pb-24 text-ink">
+    <div class="mx-auto max-w-[1120px] px-6">
+      <div class="grid gap-6 md:grid-cols-2">
+        {posts.map((post) => {
+          const formattedDate = post.data.date.toLocaleDateString('en-GB', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+          });
+          return (
+            <article class="group flex flex-col overflow-hidden rounded-[20px] border border-black/[0.08] bg-white shadow-xs transition-all hover:border-black/25 hover:shadow-md">
+              {post.data.cover && (
+                <a
+                  href={`/blog/${post.data.slug}/`}
+                  tabindex="-1"
+                  class="block aspect-video overflow-hidden border-b border-black/[0.06] bg-chalk"
+                >
+                  <img
+                    src={post.data.cover}
+                    alt={post.data.title}
+                    loading="lazy"
+                    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                </a>
+              )}
+              <div class="flex flex-1 flex-col p-6 sm:p-7">
+                <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+                  <time datetime={post.data.date.toISOString().slice(0, 10)}>
+                    {formattedDate}
+                  </time>
+                  <span>&middot;</span>
+                  <span>{post.data.readingMinutes} min read</span>
+                </div>
+                <h2 class="mt-2.5 text-xl font-semibold tracking-[-0.02em] text-ink">
+                  <a href={`/blog/${post.data.slug}/`} class="hover:text-emerald-deep">
+                    {post.data.title}
+                  </a>
+                </h2>
+                <p class="mt-2.5 flex-1 text-[14.5px] leading-relaxed text-body">
+                  {post.data.description}
+                </p>
+                <a
+                  href={`/blog/${post.data.slug}/`}
+                  class="mt-4 inline-block text-sm font-semibold text-emerald-deep hover:text-ink"
+                >
+                  Read article &rarr;
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
