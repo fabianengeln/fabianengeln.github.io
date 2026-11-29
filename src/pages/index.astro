@@ -155,11 +155,35 @@ import {
           Notes on <span class="serif-accent text-white">what actually works.</span>
         </h2>
         <p class="mt-4 text-base leading-relaxed text-[#9A9EAA] sm:text-[17px]">
-          Recent LinkedIn breakdowns on Shopify Rollouts, AI-assisted storefront audits, and commercial experimentation.
+          Original empirical benchmarks and LinkedIn breakdowns on storefront UX, AI workflows, and commercial experimentation.
         </p>
       </div>
 
-      <div class="mt-14 grid gap-5 md:grid-cols-2">
+      <!-- Featured Benchmark Study Banner -->
+      <a
+        href="/fashion-pdp-2026/"
+        class="reveal group mt-12 flex flex-col justify-between gap-6 rounded-[20px] border border-emerald/35 bg-obsidian-card p-7 transition-all hover:-translate-y-0.5 hover:border-emerald/70 hover:bg-obsidian-hover sm:p-8 lg:flex-row lg:items-center"
+      >
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-emerald-hi">
+            FEATURED RESEARCH &middot; 7-PAGE PDF REPORT
+          </span>
+          <h3 class="mt-2.5 text-[24px] font-semibold tracking-[-0.02em] text-white group-hover:text-emerald-hi sm:text-[28px]">
+            How 50 Top Fashion Brands Design Their Mobile PDPs
+          </h3>
+          <p class="mt-2.5 text-[15px] leading-relaxed text-[#A5A8B2]">
+            50 flagship stores audited live at 390&times;844 across Activewear, DTC, Premium, and Global High-Street: 50 mobile screenshots, >50% consensus vs. &lt;50% differentiators, 12 swipe-file UX teardowns, and all 15 dimensions per brand.
+          </p>
+        </div>
+        <div class="shrink-0">
+          <span class="btn-emerald inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm">
+            <span>Get the free 7-page report</span>
+            <span aria-hidden="true">&rarr;</span>
+          </span>
+        </div>
+      </a>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
         {LINKEDIN_POSTS.map((post) => (
           <a
             href={post.url}

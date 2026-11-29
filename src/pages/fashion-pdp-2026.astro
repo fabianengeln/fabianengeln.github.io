@@ -1,0 +1,259 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const REPORT_CHAPTERS = [
+  {
+    index: '01',
+    pages: 'PAGE 1',
+    title: '50 Audited Mobile Screens Side by Side',
+    description:
+      'Clean above-the-fold mobile captures (390×844) across all 50 fashion brands, organised across Activewear, Mid-Market DTC, Premium, and Global High-Street.',
+  },
+  {
+    index: '02',
+    pages: 'PAGE 2',
+    title: 'Industry Consensus vs. Real Splits',
+    description:
+      'Separates table-stakes mobile patterns (>50% adoption) from architectural splits (58% cart drawers vs. 38% modals; 54% colour dots vs. 40% thumbnails) and rarer capabilities (2%–28%).',
+  },
+  {
+    index: '03',
+    pages: 'PAGE 3',
+    title: 'Segment Playbooks & Tool Stack',
+    description:
+      'Compare Mid-Market DTC against Activewear, Premium, and Global High-Street on pricing visibility, fit quizzes, express wallets, and live customer reviews.',
+  },
+  {
+    index: '04',
+    pages: 'PAGES 4–7',
+    title: '12-Pattern Swipe File & 15-Column Directory',
+    description:
+      'Concrete UX teardowns from COS, Adidas, Patagonia, Vuori, ASKET, and Nike, plus a full landscape directory covering all 50 brands with clickable PDP URLs.',
+  },
+];
+
+const HERO_STATS = [
+  { label: 'Pre-cart shipping info', value: '84%', detail: '42 of 50 stores show threshold or cost pre-cart' },
+  { label: 'Drawer vs. modal split', value: '58% / 38%', detail: '29 slide-out drawers vs. 19 confirmation modals' },
+  { label: 'Interactive fit quiz', value: '28%', detail: '14 of 50 stores across 10 different vendors' },
+  { label: 'Exact delivery dates', value: '8%', detail: 'Only 4 of 50 compute concrete calendar dates' },
+];
+---
+
+<BaseLayout
+  title="How 50 Top Fashion Brands Design Their Mobile PDPs | Fabian Engeln"
+  description="Download the 7-page empirical UX pattern report covering 50 fashion mobile product pages audited live at 390×844 across Activewear, Mid-Market DTC, Premium, and Global High-Street."
+  ogImage="/images/fashion-pdp-2026-preview.png"
+>
+  <!-- HERO + KIT INLINE SIGNUP -->
+  <section id="download-form" class="bg-obsidian-hero relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+    <div class="mx-auto max-w-[1120px] px-6">
+      <div class="grid items-start gap-12 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-emerald/30 bg-emerald/10 px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-emerald-hi">
+            2026 MOBILE UX STUDY &middot; 50 FASHION BRANDS
+          </span>
+
+          <h1 class="mt-5 text-[36px] font-medium leading-[1.06] tracking-[-0.03em] text-[#F5F5F7] sm:text-[50px]">
+            How 50 Top Fashion Brands Design Their <span class="serif-accent text-white">Mobile PDPs.</span>
+          </h1>
+
+          <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-[#A5A8B2] sm:text-[17px]">
+            Download the 7-page empirical pattern report audited live at 390&times;844 across Activewear, Mid-Market DTC, Premium, and Global High-Street stores.
+          </p>
+
+          <ul class="mt-6 space-y-3 text-[14.5px] leading-relaxed text-[#D2D4DC]">
+            <li class="flex items-start gap-3">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-hi" aria-hidden="true"></span>
+              <span>
+                <strong class="font-semibold text-white">Industry consensus vs. differentiators:</strong> compare cart drawers (58%) vs. modals (38%), colour dots (54%) vs. thumbnails (40%), fit quizzes (28%), and calendar arrival dates (8%).
+              </span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-hi" aria-hidden="true"></span>
+              <span>
+                <strong class="font-semibold text-white">50-brand mobile gallery &amp; 4-tier benchmarks:</strong> inspect every audited storefront side by side and see how DTC, Activewear, Premium, and High-Street split.
+              </span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-hi" aria-hidden="true"></span>
+              <span>
+                <strong class="font-semibold text-white">12-pattern swipe file + 15-column directory:</strong> clickable audited PDP links and UI/DOM-observed sizing, review, and wallet tools in one self-contained PDF.
+              </span>
+            </li>
+          </ul>
+
+          <!-- Subscribed Confirmation Alert (?subscribed=1) -->
+          <div
+            id="subscribed-banner"
+            class="mt-7 hidden rounded-2xl border border-emerald/45 bg-emerald/15 p-4 text-sm font-medium leading-relaxed text-emerald-hi"
+            role="status"
+            aria-live="polite"
+          >
+            Check your inbox &mdash; click the confirmation link in the email from Fabian Engeln to download the 7-page PDF immediately.
+          </div>
+
+          <!-- Zero-Cookie Native HTML Kit Form (Form 10260148) -->
+          <div class="mt-7 rounded-[20px] border border-white/12 bg-obsidian-card p-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-7">
+            <form
+              action="https://app.kit.com/forms/10260148/subscriptions"
+              method="post"
+              class="space-y-4"
+            >
+              <div class="grid gap-3.5 sm:grid-cols-2">
+                <div>
+                  <label for="kit-first-name" class="block text-xs font-medium text-[#D2D4DC]">
+                    First Name <span class="text-[#7D818E]">(optional)</span>
+                  </label>
+                  <input
+                    id="kit-first-name"
+                    name="fields[first_name]"
+                    type="text"
+                    autocomplete="given-name"
+                    placeholder="First name"
+                    class="mt-1.5 w-full rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-[#6E7280] focus:border-emerald focus:bg-white/[0.06] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="kit-email" class="block text-xs font-medium text-[#D2D4DC]">
+                    Work or Personal Email
+                  </label>
+                  <input
+                    id="kit-email"
+                    name="email_address"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    placeholder="name@company.com"
+                    class="mt-1.5 w-full rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-[#6E7280] focus:border-emerald focus:bg-white/[0.06] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="btn-emerald w-full cursor-pointer rounded-full px-5 py-3.5 text-sm sm:text-[15px]"
+              >
+                Send me the 7-page PDF &rarr;
+              </button>
+
+              <p class="text-xs leading-relaxed text-[#8B909D]">
+                Double opt-in via Kit (zero tracking cookies on this page). Includes bi-weekly notes on AI, commerce architecture &amp; experimentation. Unsubscribe anytime.{' '}
+                <a href="/privacy-policy/" class="text-[#D2D4DC] underline hover:text-white">Privacy Policy</a>.
+              </p>
+            </form>
+          </div>
+
+          <p class="mt-4 text-xs leading-relaxed text-[#7A7E8B]">
+            {SITE.disclaimer}
+          </p>
+        </div>
+
+        <!-- RIGHT COLUMN: REPORT PREVIEW + KEY BENCHMARKS -->
+        <div class="space-y-5">
+          <div class="overflow-hidden rounded-[20px] border border-white/12 bg-[#14161C] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+            <img
+              src="/images/fashion-pdp-2026-preview.png"
+              alt="Preview of the 7-page 2026 Fashion Mobile PDP Pattern Report covering 50 brands"
+              width="1200"
+              height="750"
+              class="w-full rounded-[14px] border border-white/8 object-cover"
+            />
+          </div>
+
+          <div class="grid gap-3.5 sm:grid-cols-2">
+            {HERO_STATS.map((stat) => (
+              <div class="corner-card">
+                <span class="c-tl" aria-hidden="true"></span>
+                <span class="c-tr" aria-hidden="true"></span>
+                <span class="c-bl" aria-hidden="true"></span>
+                <span class="c-br" aria-hidden="true"></span>
+                <span class="block font-mono text-[10.5px] uppercase tracking-wider text-[#7F8390]">
+                  {stat.label}
+                </span>
+                <span class="mt-1.5 block text-[26px] font-semibold leading-none tracking-[-0.03em] text-white">
+                  {stat.value}
+                </span>
+                <p class="mt-2 text-xs leading-relaxed text-[#9A9EAA]">
+                  {stat.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIDE THE REPORT (CHALK SECTION) -->
+  <section class="relative bg-chalk py-20 text-ink sm:py-24">
+    <div class="pointer-events-none absolute inset-x-0 top-0 flex justify-center">
+      <div class="-translate-y-1/2 rounded-full border border-black/10 bg-white px-4 py-1.5 text-xs font-medium text-ink shadow-[0_6px_20px_rgba(0,0,0,0.08)]">
+        Report breakdown
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-[1120px] px-6">
+      <div class="reveal max-w-2xl">
+        <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-emerald-deep">
+          01 / INSIDE THE PDF
+        </span>
+        <h2 class="mt-3 text-[32px] font-medium leading-[1.1] tracking-[-0.03em] text-ink sm:text-[42px]">
+          What is inside the <span class="serif-accent">7-page report.</span>
+        </h2>
+        <p class="mt-3 text-base leading-relaxed text-body">
+          Built to open cleanly on mobile or desktop with all 50 flagship brand links and all 15 UX dimensions self-contained inside one PDF.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-2">
+        {REPORT_CHAPTERS.map((item) => (
+          <article class="reveal relative overflow-hidden rounded-[20px] border border-black/[0.08] bg-white p-7 shadow-[0_2px_14px_rgba(11,12,14,0.03)] sm:p-8">
+            <span
+              class="pointer-events-none absolute right-6 top-5 font-mono text-[34px] font-semibold leading-none tracking-tight text-black/[0.06]"
+              aria-hidden="true"
+            >
+              {item.index}
+            </span>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-emerald-deep">
+              {item.pages}
+            </span>
+            <h3 class="mt-2 pr-10 text-[20px] font-semibold tracking-[-0.02em] text-ink">
+              {item.title}
+            </h3>
+            <p class="mt-2.5 text-[15px] leading-relaxed text-body">
+              {item.description}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-12 flex flex-col items-start justify-between gap-5 rounded-[20px] border border-black/[0.08] bg-white p-7 sm:flex-row sm:items-center sm:p-8">
+        <div>
+          <h3 class="text-[20px] font-semibold tracking-[-0.02em] text-ink">
+            Ready for the full 50-brand benchmark?
+          </h3>
+          <p class="mt-1 text-sm text-body">
+            Get instant double-opt-in access to the 7-page PDF report and bi-weekly commerce &amp; AI breakdowns.
+          </p>
+        </div>
+        <a
+          href="#download-form"
+          class="btn-emerald shrink-0 rounded-full px-6 py-3 text-sm"
+        >
+          Send me the 7-page PDF &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('subscribed') === '1') {
+      const banner = document.getElementById('subscribed-banner');
+      if (banner) banner.classList.remove('hidden');
+    }
+  </script>
+</BaseLayout>
