@@ -1,35 +1,34 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../data/site';
 
 const REPORT_CHAPTERS = [
   {
     index: '01',
-    pages: 'PAGE 1',
-    title: '50 Audited Mobile Screens Side by Side',
+    pages: 'PAGES 1–2',
+    title: '50 Mobile Screens & Industry Splits',
     description:
-      'Clean above-the-fold mobile captures (390×844) across all 50 fashion brands, organised across Activewear, Mid-Market DTC, Premium, and Global High-Street.',
+      'All 50 audited fashion PDPs side by side, plus adoption benchmarks separating table-stakes patterns (>50%) from rarer CRO opportunities (2%–28%).',
   },
   {
     index: '02',
-    pages: 'PAGE 2',
-    title: 'Industry Consensus vs. Real Splits',
+    pages: 'PAGE 3',
+    title: '4-Tier Playbooks & Observed Tool Stack',
     description:
-      'Separates table-stakes mobile patterns (>50% adoption) from architectural splits (58% cart drawers vs. 38% modals; 54% colour dots vs. 40% thumbnails) and rarer capabilities (2%–28%).',
+      'Compare Activewear, Mid-Market DTC, Premium, and Global High-Street benchmarks alongside the observed fit-quiz, express-wallet, and BNPL stack.',
   },
   {
     index: '03',
-    pages: 'PAGE 3',
-    title: 'Segment Playbooks & Tool Stack',
+    pages: 'PAGES 4–5',
+    title: 'Top 12 "Steal This Pattern" Swipe File',
     description:
-      'Compare Mid-Market DTC against Activewear, Premium, and Global High-Street on pricing visibility, fit quizzes, express wallets, and live customer reviews.',
+      'Concrete, low-effort CRO mechanics from COS, Adidas, Nike, Patagonia, Vuori, True Classic, ASKET, Marine Layer, and more.',
   },
   {
     index: '04',
-    pages: 'PAGES 4–7',
-    title: '12-Pattern Swipe File & 15-Column Directory',
+    pages: 'PAGES 6–7',
+    title: '50-Brand Reference Directory (15 Dimensions)',
     description:
-      'Concrete UX teardowns from COS, Adidas, Patagonia, Vuori, ASKET, and Nike, plus a full landscape directory covering all 50 brands with clickable PDP URLs.',
+      'Complete two-page lookup table covering all 50 brands across 15 PDP and cart-drawer dimensions, with clickable links to every audited product page.',
   },
 ];
 
@@ -42,55 +41,51 @@ const HERO_STATS = [
 ---
 
 <BaseLayout
-  title="How 50 Top Fashion Brands Design Their Mobile PDPs | Fabian Engeln"
-  description="Download the 7-page empirical UX pattern report covering 50 fashion mobile product pages audited live at 390×844 across Activewear, Mid-Market DTC, Premium, and Global High-Street."
+  title="Mobile PDP Patterns to Test From 50 Top Fashion Brands | Fabian Engeln"
+  description="Download the free 7-page CRO pattern report audited across 50 Activewear, DTC, Premium, and Global High-Street fashion stores."
   ogImage="/images/fashion-pdp-2026-preview.png"
   hideHeader={true}
 >
   <!-- HERO + KIT INLINE SIGNUP -->
   <section id="download-form" class="bg-obsidian-hero relative overflow-hidden pt-10 pb-20 sm:pt-12 sm:pb-24">
     <div class="mx-auto max-w-[1120px] px-6">
-      <div class="mb-7 flex items-center gap-2.5 text-sm text-[#A5A8B2]">
+      <div class="mb-7 flex items-center gap-2.5 text-sm">
         <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white text-[11px] font-bold text-obsidian">
           FE
         </span>
         <span class="font-semibold text-white">Fabian Engeln</span>
-        <span class="text-white/25" aria-hidden="true">&middot;</span>
-        <span class="font-mono text-xs text-[#8D919E]">Research &amp; Benchmarks</span>
       </div>
 
       <div class="grid items-start gap-12 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
         <div>
           <span class="inline-flex items-center gap-2 rounded-full border border-emerald/30 bg-emerald/10 px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-emerald-hi">
-            2026 MOBILE UX STUDY &middot; 50 FASHION BRANDS
+            2026 MOBILE STUDY &middot; 50 FASHION BRANDS
           </span>
 
           <h1 class="mt-5 text-[36px] font-medium leading-[1.06] tracking-[-0.03em] text-[#F5F5F7] sm:text-[50px]">
-            How 50 Top Fashion Brands Design Their <span class="serif-accent text-white">Mobile PDPs.</span>
+            Mobile PDP Patterns to Test From <span class="serif-accent text-white">50 Top Fashion Brands.</span>
           </h1>
 
           <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-[#A5A8B2] sm:text-[17px]">
-            Download the 7-page empirical pattern report audited live at 390&times;844 across Activewear, Mid-Market DTC, Premium, and Global High-Street stores.
+            Get the 7-page CRO pattern report audited across 50 Activewear, DTC, Premium, and Global High-Street fashion stores.
           </p>
 
-          <ul class="mt-6 space-y-3 text-[14.5px] leading-relaxed text-[#D2D4DC]">
+          <ul class="mt-6 space-y-2.5 text-[15px] leading-relaxed text-white">
             <li class="flex items-start gap-3">
               <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-hi" aria-hidden="true"></span>
-              <span>
-                <strong class="font-semibold text-white">Industry consensus vs. differentiators:</strong> compare cart drawers (58%) vs. modals (38%), colour dots (54%) vs. thumbnails (40%), fit quizzes (28%), and calendar arrival dates (8%).
-              </span>
+              <strong class="font-semibold">50 audited mobile PDP screens side by side</strong>
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-hi" aria-hidden="true"></span>
-              <span>
-                <strong class="font-semibold text-white">50-brand mobile gallery &amp; 4-tier benchmarks:</strong> inspect every audited storefront side by side and see how DTC, Activewear, Premium, and High-Street split.
-              </span>
+              <strong class="font-semibold">Industry consensus, architectural splits, and 4-tier benchmarks</strong>
             </li>
             <li class="flex items-start gap-3">
               <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-hi" aria-hidden="true"></span>
-              <span>
-                <strong class="font-semibold text-white">12-pattern swipe file + 15-column directory:</strong> clickable audited PDP links and UI/DOM-observed sizing, review, and wallet tools in one self-contained PDF.
-              </span>
+              <strong class="font-semibold">Top 12 &ldquo;Steal This Pattern&rdquo; CRO swipe file</strong>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-hi" aria-hidden="true"></span>
+              <strong class="font-semibold">Full 50-brand, 15-dimension reference directory with clickable PDP links</strong>
             </li>
           </ul>
 
@@ -136,7 +131,7 @@ const HERO_STATS = [
                 type="submit"
                 class="btn-emerald w-full cursor-pointer rounded-full px-5 py-3.5 text-sm sm:text-[15px]"
               >
-                Send me the 7-page PDF &rarr;
+                Download the PDF for free
               </button>
 
               <p class="text-xs leading-relaxed text-[#8B909D]">
@@ -145,20 +140,16 @@ const HERO_STATS = [
               </p>
             </form>
           </div>
-
-          <p class="mt-4 text-xs leading-relaxed text-[#7A7E8B]">
-            {SITE.disclaimer}
-          </p>
         </div>
 
         <!-- RIGHT COLUMN: REPORT PREVIEW + KEY BENCHMARKS -->
         <div class="space-y-5">
-          <div class="overflow-hidden rounded-[20px] border border-white/12 bg-[#14161C] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+          <div class="overflow-hidden rounded-[20px] border border-white/12 bg-[#14161C] p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
             <img
               src="/images/fashion-pdp-2026-preview.png"
-              alt="Preview of the 7-page 2026 Fashion Mobile PDP Pattern Report covering 50 brands"
-              width="1200"
-              height="750"
+              alt="Preview of real pages from the 7-page 2026 Fashion Mobile PDP Pattern Report covering 50 brands"
+              width="1400"
+              height="900"
               class="w-full rounded-[14px] border border-white/8 object-cover"
             />
           </div>
@@ -204,7 +195,7 @@ const HERO_STATS = [
           What is inside the <span class="serif-accent">7-page report.</span>
         </h2>
         <p class="mt-3 text-base leading-relaxed text-body">
-          Built to open cleanly on mobile or desktop with all 50 flagship brand links and all 15 UX dimensions self-contained inside one PDF.
+          Self-contained 7-page PDF built for mobile or desktop, with clickable links to all 50 audited product pages.
         </p>
       </div>
 
@@ -243,7 +234,7 @@ const HERO_STATS = [
           href="#download-form"
           class="btn-emerald shrink-0 rounded-full px-6 py-3 text-sm"
         >
-          Send me the 7-page PDF &rarr;
+          Download the PDF for free
         </a>
       </div>
     </div>
