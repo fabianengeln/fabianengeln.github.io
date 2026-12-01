@@ -9,6 +9,7 @@ interface Props {
   description?: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
+  hideHeader?: boolean;
 }
 
 const {
@@ -16,6 +17,7 @@ const {
   description = SITE.description,
   ogType = 'website',
   ogImage = '/images/fabian-engeln-profile-picture.jpg',
+  hideHeader = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -53,7 +55,7 @@ const absoluteOgImage = new URL(ogImage, Astro.site).toString();
     >
       Skip to content
     </a>
-    <Header />
+    {!hideHeader && <Header />}
     <main id="main-content" class="flex-1">
       <slot />
     </main>
