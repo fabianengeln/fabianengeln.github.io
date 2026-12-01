@@ -31,13 +31,6 @@ const REPORT_CHAPTERS = [
       'Complete two-page lookup table covering all 50 brands across 15 PDP and cart-drawer dimensions, with clickable links to every audited product page.',
   },
 ];
-
-const HERO_STATS = [
-  { label: 'Pre-cart shipping info', value: '84%', detail: '42 of 50 stores show threshold or cost pre-cart' },
-  { label: 'Drawer vs. modal split', value: '58% / 38%', detail: '29 slide-out drawers vs. 19 confirmation modals' },
-  { label: 'Interactive fit quiz', value: '28%', detail: '14 of 50 stores across 10 different vendors' },
-  { label: 'Exact delivery dates', value: '8%', detail: 'Only 4 of 50 compute concrete calendar dates' },
-];
 ---
 
 <BaseLayout
@@ -47,7 +40,7 @@ const HERO_STATS = [
   hideHeader={true}
 >
   <!-- HERO + KIT INLINE SIGNUP -->
-  <section id="download-form" class="bg-obsidian-hero relative overflow-hidden pt-10 pb-20 sm:pt-12 sm:pb-24">
+  <section id="download-form" class="bg-obsidian-hero relative overflow-hidden pt-8 pb-16 sm:pt-10 sm:pb-20">
     <div class="mx-auto max-w-[1120px] px-6">
       <div class="mb-7 flex items-center gap-2.5 text-sm">
         <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white text-[11px] font-bold text-obsidian">
@@ -56,7 +49,7 @@ const HERO_STATS = [
         <span class="font-semibold text-white">Fabian Engeln</span>
       </div>
 
-      <div class="grid items-start gap-12 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
+      <div class="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
         <div>
           <span class="inline-flex items-center gap-2 rounded-full border border-emerald/30 bg-emerald/10 px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-emerald-hi">
             2026 MOBILE STUDY &middot; 50 FASHION BRANDS
@@ -142,37 +135,20 @@ const HERO_STATS = [
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: REPORT PREVIEW + KEY BENCHMARKS -->
-        <div class="space-y-5">
-          <div class="overflow-hidden rounded-[20px] border border-white/12 bg-[#14161C] p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+        <!-- RIGHT COLUMN: COMPACT PAGE 2 BAR-CHART PREVIEW -->
+        <div class="mx-auto w-full max-w-[380px] lg:ml-auto lg:max-w-[405px]">
+          <div class="overflow-hidden rounded-[18px] border border-white/12 bg-[#14161C] p-2 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
             <img
               src="/images/fashion-pdp-2026-preview.png"
-              alt="Preview of real pages from the 7-page 2026 Fashion Mobile PDP Pattern Report covering 50 brands"
-              width="1400"
-              height="900"
-              class="w-full rounded-[14px] border border-white/8 object-cover"
+              alt="Sample page from the 7-page 2026 Fashion Mobile PDP Pattern Report showing adoption bar charts across 50 brands"
+              width="1000"
+              height="1414"
+              class="w-full rounded-[12px]"
             />
           </div>
-
-          <div class="grid gap-3.5 sm:grid-cols-2">
-            {HERO_STATS.map((stat) => (
-              <div class="corner-card">
-                <span class="c-tl" aria-hidden="true"></span>
-                <span class="c-tr" aria-hidden="true"></span>
-                <span class="c-bl" aria-hidden="true"></span>
-                <span class="c-br" aria-hidden="true"></span>
-                <span class="block font-mono text-[10.5px] uppercase tracking-wider text-[#7F8390]">
-                  {stat.label}
-                </span>
-                <span class="mt-1.5 block text-[26px] font-semibold leading-none tracking-[-0.03em] text-white">
-                  {stat.value}
-                </span>
-                <p class="mt-2 text-xs leading-relaxed text-[#9A9EAA]">
-                  {stat.detail}
-                </p>
-              </div>
-            ))}
-          </div>
+          <p class="mt-2.5 text-center font-mono text-[11px] text-[#7F8390]">
+            Sample page (Page 2 of 7)
+          </p>
         </div>
       </div>
     </div>
