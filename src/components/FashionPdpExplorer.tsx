@@ -39,17 +39,21 @@ export default function FashionPdpExplorer({ brands }: Props) {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return brands.filter((b) => {
-      if (segment !== 'ALL' && b.segment !== segment) return false;
-      if (!q) return true;
-      return (
+    const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const wordRe = q ? new RegExp(`\\b${escaped}`, 'i') : null;
+    const base = brands.filter((b) => segment === 'ALL' || b.segment === segment);
+    if (!q || !wordRe) return base;
+
+    const exactBrand = base.filter((b) => b.brand.toLowerCase() === q);
+    if (exactBrand.length > 0) return exactBrand;
+
+    return base.filter(
+      (b) =>
         b.brand.toLowerCase().includes(q) ||
         b.segment.toLowerCase().includes(q) ||
-        b.tools.toLowerCase().includes(q) ||
-        b.standout.toLowerCase().includes(q) ||
-        Object.values(b.dimensions).some((v) => v.toLowerCase().includes(q))
-      );
-    });
+        wordRe.test(b.tools) ||
+        (q.length >= 3 && (wordRe.test(b.standout) || Object.values(b.dimensions).some((v) => wordRe.test(v))))
+    );
   }, [brands, segment, query]);
 
   const selectedIndex = useMemo(
