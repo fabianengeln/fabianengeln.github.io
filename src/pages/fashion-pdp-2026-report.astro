@@ -25,7 +25,7 @@ import {
   <section class="bg-obsidian-hero relative overflow-hidden pt-6 pb-10 sm:pt-8 sm:pb-12">
     <div class="mx-auto max-w-[1060px] px-4 sm:px-6">
       <!-- Top Brand Bar -->
-      <div class="mb-7 flex items-center justify-between gap-3">
+      <div class="mb-7 flex items-center gap-3">
         <a href="/" class="inline-flex items-center gap-2 text-sm text-white hover:opacity-90">
           <img
             src="/favicon.svg?v=2"
@@ -36,15 +36,6 @@ import {
             aria-hidden="true"
           />
           <span class="font-semibold text-white">Fabian Engeln</span>
-        </a>
-
-        <a
-          href={REPORT_PDF_URL}
-          download="2026-Fashion-Mobile-PDP-Patterns-50-Brands.pdf"
-          class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:border-emerald/50 hover:bg-white/[0.1]"
-        >
-          <span>Download PDF</span>
-          <span aria-hidden="true">↓</span>
         </a>
       </div>
 
@@ -59,8 +50,7 @@ import {
         </h1>
         <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#B2B5C0] sm:text-base">
           Empirical UX patterns, brand-tier splits, 12 standout mobile implementations, and all 50 flagship screens
-          compared live at <span class="font-mono text-white/90">390×844</span> across Activewear, Mid-Market DTC,
-          Premium, and Global High-Street stores.
+          compared live on mobile across Activewear, Mid-Market DTC, Premium, and Global High-Street stores.
         </p>
 
         <!-- Primary Actions -->
@@ -152,7 +142,7 @@ import {
       <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
           <div class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#065F46]">
-            Part 01 · Overall Adoption (n = 50)
+            Part 01 · Overall Adoption (50 stores)
           </div>
           <h2 class="mt-1.5 text-2xl font-semibold tracking-[-0.025em] text-[#0B0C0E] sm:text-3xl">
             Industry Consensus &amp; Key Differences
@@ -279,7 +269,7 @@ import {
             <div class="rounded-2xl border border-white/10 bg-[#14161C] p-4">
               <div class="flex items-baseline justify-between border-b border-white/10 pb-2.5">
                 <h3 class="text-base font-semibold text-white">{seg.name}</h3>
-                <span class="font-mono text-xs text-emerald-hi">n={seg.count}</span>
+                <span class="font-mono text-xs text-emerald-hi">{seg.count} stores</span>
               </div>
               <div class="mt-3 grid grid-cols-2 gap-2.5 text-xs">
                 <div class="rounded-xl bg-white/[0.04] px-3 py-2">
@@ -350,7 +340,7 @@ import {
               SEGMENTS.map((seg) => (
                 <tr class="hover:bg-white/[0.02]">
                   <td class="px-5 py-3.5 font-medium text-white">
-                    {seg.name} <span class="font-mono text-xs text-[#8D909D]">(n={seg.count})</span>
+                    {seg.name} <span class="font-mono text-xs text-[#8D909D]">({seg.count} stores)</span>
                   </td>
                   <td class="whitespace-nowrap px-3.5 py-3.5 font-mono text-xs text-white">
                     {seg.metrics.priceAtf.pct}% <span class="text-[#8D909D]">({seg.metrics.priceAtf.count})</span>
@@ -483,7 +473,7 @@ import {
             All 50 Mobile PDP Screens &amp; 15 UX Dimensions
           </h2>
         </div>
-        <p class="font-mono text-xs text-[#7B7E88]">Live captures at 390×844</p>
+        <p class="font-mono text-xs text-[#7B7E88]">Live mobile captures</p>
       </div>
       <p class="mt-2 max-w-2xl text-sm text-[#52545C]">
         Filter by brand tier or search by brand name, sizing tool, or pattern. Tap any store to view its mobile PDP
