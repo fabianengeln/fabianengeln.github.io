@@ -7,7 +7,13 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://www.fabianengeln.com',
   trailingSlash: 'always',
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [
+    react(),
+    mdx(),
+    sitemap({
+      filter: (page) => !page.includes('/fashion-pdp-2026-report/'),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

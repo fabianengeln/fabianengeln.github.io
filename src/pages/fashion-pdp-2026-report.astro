@@ -1,0 +1,529 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FashionPdpExplorer from '../components/FashionPdpExplorer';
+import {
+  BRANDS,
+  CONSENSUS_METRICS,
+  POST_ATC_SPLIT,
+  RARER_METRICS,
+  REPORT_PDF_URL,
+  SEGMENTS,
+  SWATCH_SPLIT,
+  SWIPE_CARDS,
+  TOOL_STACK,
+} from '../data/fashionPdp2026';
+---
+
+<BaseLayout
+  title="What 50 Top Fashion Brands Actually Ship on Mobile PDPs | Fabian Engeln"
+  description="Interactive mobile-friendly edition of the 2026 Fashion Mobile PDP Pattern Study across 50 Activewear, DTC, Premium, and Global High-Street brands."
+  ogImage="/images/fashion-pdp-2026-page2-v4.png"
+  hideHeader={true}
+  noindex={true}
+>
+  <!-- 1. OBSIDIAN HERO -->
+  <section class="bg-obsidian-hero relative overflow-hidden pt-6 pb-10 sm:pt-8 sm:pb-12">
+    <div class="mx-auto max-w-[1060px] px-4 sm:px-6">
+      <!-- Top Brand Bar -->
+      <div class="mb-7 flex items-center justify-between gap-3">
+        <a href="/" class="inline-flex items-center gap-2 text-sm text-white hover:opacity-90">
+          <img
+            src="/favicon.svg?v=2"
+            alt=""
+            width="22"
+            height="22"
+            class="h-[22px] w-[22px] shrink-0"
+            aria-hidden="true"
+          />
+          <span class="font-semibold text-white">Fabian Engeln</span>
+        </a>
+
+        <a
+          href={REPORT_PDF_URL}
+          download="2026-Fashion-Mobile-PDP-Patterns-50-Brands.pdf"
+          class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:border-emerald/50 hover:bg-white/[0.1]"
+        >
+          <span>Download PDF</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <!-- Eyebrow + Title -->
+      <div class="max-w-3xl">
+        <div class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-emerald-hi">
+          2026 Empirical UX Research · 50 Fashion Brands
+        </div>
+        <h1 class="mt-3 text-[32px] font-medium leading-[1.08] tracking-[-0.03em] text-[#F5F5F7] sm:text-[42px] lg:text-[50px]">
+          What 50 Top Fashion Brands Actually Ship on{' '}
+          <span class="serif-accent text-white">Mobile PDPs.</span>
+        </h1>
+        <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#B2B5C0] sm:text-base">
+          Empirical UX patterns, brand-tier splits, 12 standout mobile implementations, and all 50 flagship screens
+          compared live at <span class="font-mono text-white/90">390×844</span> across Activewear, Mid-Market DTC,
+          Premium, and Global High-Street stores.
+        </p>
+
+        <!-- Primary Actions -->
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href={REPORT_PDF_URL}
+            download="2026-Fashion-Mobile-PDP-Patterns-50-Brands.pdf"
+            class="btn-emerald inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+          >
+            <span>Download 6-Page PDF</span>
+            <span class="font-mono text-xs opacity-80">(2.9 MB)</span>
+          </a>
+          <a
+            href="#brands-directory"
+            class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.08]"
+          >
+            Browse All 50 Stores ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- 4-Stat Summary Strip -->
+      <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="rounded-2xl border border-white/10 bg-[#14161C]/90 px-4 py-3.5">
+          <div class="font-mono text-xl font-semibold text-emerald-hi sm:text-2xl">50 / 50</div>
+          <div class="mt-0.5 text-xs text-[#A3A6B1]">Flagship SKUs (42 apparel, 8 footwear)</div>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-[#14161C]/90 px-4 py-3.5">
+          <div class="font-mono text-xl font-semibold text-emerald-hi sm:text-2xl">4 Tiers</div>
+          <div class="mt-0.5 text-xs text-[#A3A6B1]">Activewear, DTC, Premium, High-Street</div>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-[#14161C]/90 px-4 py-3.5">
+          <div class="font-mono text-xl font-semibold text-emerald-hi sm:text-2xl">15</div>
+          <div class="mt-0.5 text-xs text-[#A3A6B1]">Separated UX &amp; cart pattern columns</div>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-[#14161C]/90 px-4 py-3.5">
+          <div class="font-mono text-xl font-semibold text-emerald-hi sm:text-2xl">12</div>
+          <div class="mt-0.5 text-xs text-[#A3A6B1]">Standout swipe-file implementations</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. STICKY MOBILE SECTION NAV -->
+  <nav
+    aria-label="Study sections"
+    class="sticky top-0 z-30 border-b border-[#0B0C0E]/10 bg-[#F6F6F5]/95 backdrop-blur-md"
+  >
+    <div class="mx-auto flex max-w-[1060px] items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
+      <div class="flex items-center gap-1.5 overflow-x-auto">
+        <a
+          href="#benchmarks"
+          class="shrink-0 rounded-full border border-[#0B0C0E]/10 bg-white px-3.5 py-1.5 text-xs font-medium text-[#23252C] hover:border-[#065F46] hover:text-[#065F46]"
+        >
+          Benchmarks
+        </a>
+        <a
+          href="#segments"
+          class="shrink-0 rounded-full border border-[#0B0C0E]/10 bg-white px-3.5 py-1.5 text-xs font-medium text-[#23252C] hover:border-[#065F46] hover:text-[#065F46]"
+        >
+          Segments &amp; Tools
+        </a>
+        <a
+          href="#swipe-file"
+          class="shrink-0 rounded-full border border-[#0B0C0E]/10 bg-white px-3.5 py-1.5 text-xs font-medium text-[#23252C] hover:border-[#065F46] hover:text-[#065F46]"
+        >
+          Top 12 Swipe File
+        </a>
+        <a
+          href="#brands-directory"
+          class="shrink-0 rounded-full border border-[#0B0C0E]/10 bg-white px-3.5 py-1.5 text-xs font-medium text-[#23252C] hover:border-[#065F46] hover:text-[#065F46]"
+        >
+          All 50 Stores
+        </a>
+      </div>
+      <a
+        href={REPORT_PDF_URL}
+        download="2026-Fashion-Mobile-PDP-Patterns-50-Brands.pdf"
+        class="hidden shrink-0 rounded-full bg-[#065F46] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#064E3B] sm:inline-flex"
+      >
+        PDF ↓
+      </a>
+    </div>
+  </nav>
+
+  <!-- 3. BENCHMARKS: INDUSTRY CONSENSUS VS RARER CAPABILITIES (WARM CHALK) -->
+  <section id="benchmarks" class="scroll-mt-14 bg-[#F6F6F5] py-12 text-[#0B0C0E] sm:py-16">
+    <div class="mx-auto max-w-[1060px] px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <div class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#065F46]">
+            Part 01 · Overall Adoption (n = 50)
+          </div>
+          <h2 class="mt-1.5 text-2xl font-semibold tracking-[-0.025em] text-[#0B0C0E] sm:text-3xl">
+            Industry Consensus &amp; Key Differences
+          </h2>
+        </div>
+        <p class="font-mono text-xs text-[#7B7E88]">All metrics = % of stores with each pattern</p>
+      </div>
+
+      <div class="mt-6 grid gap-5 lg:grid-cols-2">
+        <!-- Consensus >50% -->
+        <div class="rounded-2xl border border-[#0B0C0E]/10 bg-white p-5 sm:p-6">
+          <h3 class="text-base font-semibold text-[#0B0C0E]">1. Industry Consensus (&gt;50% Adoption)</h3>
+          <p class="mt-1 text-xs text-[#52545C]">
+            Core mobile PDP fundamentals present on more than half of the 50 fashion stores
+          </p>
+          <div class="mt-5 space-y-4">
+            {
+              CONSENSUS_METRICS.map((m) => (
+                <div>
+                  <div class="flex items-baseline justify-between gap-2 text-sm">
+                    <span class="font-medium text-[#0B0C0E]">{m.label}</span>
+                    <span class="shrink-0 font-mono text-xs font-semibold text-[#065F46]">
+                      {m.pct}% <span class="font-normal text-[#7B7E88]">({m.count}/50)</span>
+                    </span>
+                  </div>
+                  <div class="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-[#E4E5E7]">
+                    <div class="h-full rounded-full bg-[#065F46]" style={`width: ${m.pct}%`} />
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Rarer <50% -->
+        <div class="rounded-2xl border border-[#0B0C0E]/10 bg-white p-5 sm:p-6">
+          <h3 class="text-base font-semibold text-[#0B0C0E]">2. Rarer Capabilities (&lt;50%, Least to Most)</h3>
+          <p class="mt-1 text-xs text-[#52545C]">
+            Checklist features adopted by fewer than half of the 50 stores, ordered from rarest (2%) to most used (28%)
+          </p>
+          <div class="mt-5 space-y-4">
+            {
+              RARER_METRICS.map((m) => (
+                <div>
+                  <div class="flex items-baseline justify-between gap-2 text-sm">
+                    <span class="font-medium text-[#0B0C0E]">{m.label}</span>
+                    <span class="shrink-0 font-mono text-xs font-semibold text-[#065F46]">
+                      {m.pct}% <span class="font-normal text-[#7B7E88]">({m.count}/50)</span>
+                    </span>
+                  </div>
+                  <div class="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-[#E4E5E7]">
+                    <div class="h-full rounded-full bg-[#065F46]" style={`width: ${Math.max(3, m.pct)}%`} />
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Structural Splits -->
+      <div class="mt-5 grid gap-5 sm:grid-cols-2">
+        <div class="rounded-2xl border border-[#0B0C0E]/10 bg-white p-5">
+          <h3 class="text-sm font-semibold text-[#0B0C0E]">Post-Add-to-Cart Behaviour (Split)</h3>
+          <div class="mt-3 divide-y divide-[#0B0C0E]/8">
+            {
+              POST_ATC_SPLIT.map((item) => (
+                <div class="flex items-center justify-between py-2.5 text-sm">
+                  <span class="text-[#23252C]">{item.label}</span>
+                  <span class="font-mono text-xs font-semibold text-[#065F46]">
+                    {item.pct}% ({item.count}/50)
+                  </span>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-[#0B0C0E]/10 bg-white p-5">
+          <h3 class="text-sm font-semibold text-[#0B0C0E]">Colour Selector Format (Split)</h3>
+          <div class="mt-3 divide-y divide-[#0B0C0E]/8">
+            {
+              SWATCH_SPLIT.map((item) => (
+                <div class="flex items-center justify-between py-2.5 text-sm">
+                  <span class="text-[#23252C]">{item.label}</span>
+                  <span class="font-mono text-xs font-semibold text-[#065F46]">
+                    {item.pct}% ({item.count}/50)
+                  </span>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Category mix note -->
+      <div class="mt-5 rounded-2xl border border-[#0B0C0E]/10 bg-white/75 px-5 py-4 text-xs leading-relaxed text-[#52545C]">
+        <strong class="font-semibold text-[#0B0C0E]">Note on Category Mix (Apparel vs. Footwear Material Specs):</strong>{' '}
+        76% (38/50) provide exact fibre percentages and HTML care rules. All 6 stores listing qualitative-only materials
+        (On, Allbirds, Rothy&rsquo;s, Nike, Adidas, Salomon) were reviewed on footwear SKUs.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SEGMENT PLAYBOOKS & OBSERVED TOOL STACK (OBSIDIAN CONTRAST BAND) -->
+  <section id="segments" class="scroll-mt-14 bg-obsidian py-12 text-white sm:py-16">
+    <div class="mx-auto max-w-[1060px] px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <div class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-emerald-hi">
+            Part 02 · Brand-Tier Playbooks
+          </div>
+          <h2 class="mt-1.5 text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
+            How Brand Positioning Shapes <span class="serif-accent">Mobile UX</span>
+          </h2>
+        </div>
+        <p class="font-mono text-xs text-[#8D909D]">Positive adoption % within each fashion tier</p>
+      </div>
+
+      <!-- Mobile stacked segment cards (< md) -->
+      <div class="mt-6 grid gap-3.5 md:hidden">
+        {
+          SEGMENTS.map((seg) => (
+            <div class="rounded-2xl border border-white/10 bg-[#14161C] p-4">
+              <div class="flex items-baseline justify-between border-b border-white/10 pb-2.5">
+                <h3 class="text-base font-semibold text-white">{seg.name}</h3>
+                <span class="font-mono text-xs text-emerald-hi">n={seg.count}</span>
+              </div>
+              <div class="mt-3 grid grid-cols-2 gap-2.5 text-xs">
+                <div class="rounded-xl bg-white/[0.04] px-3 py-2">
+                  <div class="text-[#9A9DA8]">Price Above Fold</div>
+                  <div class="mt-0.5 font-mono text-sm font-semibold text-white">
+                    {seg.metrics.priceAtf.pct}% <span class="text-[11px] font-normal text-[#8D909D]">({seg.metrics.priceAtf.count})</span>
+                  </div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] px-3 py-2">
+                  <div class="text-[#9A9DA8]">Cart Drawer</div>
+                  <div class="mt-0.5 font-mono text-sm font-semibold text-emerald-hi">
+                    {seg.metrics.cartDrawer.pct}% <span class="text-[11px] font-normal text-[#8D909D]">({seg.metrics.cartDrawer.count})</span>
+                  </div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] px-3 py-2">
+                  <div class="text-[#9A9DA8]">Reviews Live</div>
+                  <div class="mt-0.5 font-mono text-sm font-semibold text-emerald-hi">
+                    {seg.metrics.reviewsLive.pct}% <span class="text-[11px] font-normal text-[#8D909D]">({seg.metrics.reviewsLive.count})</span>
+                  </div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] px-3 py-2">
+                  <div class="text-[#9A9DA8]">Sticky ATC</div>
+                  <div class="mt-0.5 font-mono text-sm font-semibold text-white">
+                    {seg.metrics.stickyAtc.pct}% <span class="text-[11px] font-normal text-[#8D909D]">({seg.metrics.stickyAtc.count})</span>
+                  </div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] px-3 py-2">
+                  <div class="text-[#9A9DA8]">Fit Quiz</div>
+                  <div class="mt-0.5 font-mono text-sm font-semibold text-white">
+                    {seg.metrics.fitQuiz.pct}% <span class="text-[11px] font-normal text-[#8D909D]">({seg.metrics.fitQuiz.count})</span>
+                  </div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] px-3 py-2">
+                  <div class="text-[#9A9DA8]">Express Wallets</div>
+                  <div class="mt-0.5 font-mono text-sm font-semibold text-white">
+                    {seg.metrics.expressWallets.pct}% <span class="text-[11px] font-normal text-[#8D909D]">({seg.metrics.expressWallets.count})</span>
+                  </div>
+                </div>
+                <div class="col-span-2 rounded-xl bg-white/[0.04] px-3 py-2">
+                  <div class="text-[#9A9DA8]">OOS Waitlist (Crossed-Out + Notify)</div>
+                  <div class="mt-0.5 font-mono text-sm font-semibold text-white">
+                    {seg.metrics.oosWaitlist.pct}% <span class="text-[11px] font-normal text-[#8D909D]">({seg.metrics.oosWaitlist.count})</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Desktop full table (>= md) -->
+      <div class="mt-6 hidden overflow-hidden rounded-2xl border border-white/10 bg-[#14161C] md:block">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-[#A3A6B1]">
+              <th class="px-5 py-3.5">Segment</th>
+              <th class="px-3.5 py-3.5">Price ATF</th>
+              <th class="px-3.5 py-3.5">Fit Quiz</th>
+              <th class="px-3.5 py-3.5">Sticky ATC</th>
+              <th class="px-3.5 py-3.5">Express Wallets</th>
+              <th class="px-3.5 py-3.5">Reviews Live</th>
+              <th class="px-3.5 py-3.5">Cart Drawer</th>
+              <th class="px-3.5 py-3.5">OOS Waitlist</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/8">
+            {
+              SEGMENTS.map((seg) => (
+                <tr class="hover:bg-white/[0.02]">
+                  <td class="px-5 py-3.5 font-medium text-white">
+                    {seg.name} <span class="font-mono text-xs text-[#8D909D]">(n={seg.count})</span>
+                  </td>
+                  <td class="whitespace-nowrap px-3.5 py-3.5 font-mono text-xs text-white">
+                    {seg.metrics.priceAtf.pct}% <span class="text-[#8D909D]">({seg.metrics.priceAtf.count})</span>
+                  </td>
+                  <td class="whitespace-nowrap px-3.5 py-3.5 font-mono text-xs text-white">
+                    {seg.metrics.fitQuiz.pct}% <span class="text-[#8D909D]">({seg.metrics.fitQuiz.count})</span>
+                  </td>
+                  <td class="whitespace-nowrap px-3.5 py-3.5 font-mono text-xs text-white">
+                    {seg.metrics.stickyAtc.pct}% <span class="text-[#8D909D]">({seg.metrics.stickyAtc.count})</span>
+                  </td>
+                  <td class="whitespace-nowrap px-3.5 py-3.5 font-mono text-xs text-white">
+                    {seg.metrics.expressWallets.pct}% <span class="text-[#8D909D]">({seg.metrics.expressWallets.count})</span>
+                  </td>
+                  <td class="whitespace-nowrap px-3.5 py-3.5 font-mono text-xs font-semibold text-emerald-hi">
+                    {seg.metrics.reviewsLive.pct}% <span class="font-normal text-[#8D909D]">({seg.metrics.reviewsLive.count})</span>
+                  </td>
+                  <td class="whitespace-nowrap px-3.5 py-3.5 font-mono text-xs font-semibold text-emerald-hi">
+                    {seg.metrics.cartDrawer.pct}% <span class="font-normal text-[#8D909D]">({seg.metrics.cartDrawer.count})</span>
+                  </td>
+                  <td class="whitespace-nowrap px-3.5 py-3.5 font-mono text-xs text-white">
+                    {seg.metrics.oosWaitlist.pct}% <span class="text-[#8D909D]">({seg.metrics.oosWaitlist.count})</span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Two Sharp Split Takeaways -->
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl border border-white/10 bg-[#14161C] p-5">
+          <h3 class="text-sm font-semibold text-white">Post-ATC Architecture Split</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#B2B5C0]">
+            <strong class="text-white">86% of Mid-Market DTC</strong> and{' '}
+            <strong class="text-white">75% of Premium</strong> use a slide-out cart drawer built for shipping progress
+            bars and upsells. By contrast, <strong class="text-white">80% of Global High-Street</strong> fires a
+            confirmation modal.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-[#14161C] p-5">
+          <h3 class="text-sm font-semibold text-white">Reviews: Presence vs. Fit Filtering</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#B2B5C0]">
+            <strong class="text-white">93% of Activewear</strong> keeps customer reviews live compared to{' '}
+            <strong class="text-white">42% of Premium</strong> and{' '}
+            <strong class="text-white">50% of High-Street</strong>. Overall, 66% show reviews, and 26% let shoppers
+            filter reviews by fit, size, or height.
+          </p>
+        </div>
+      </div>
+
+      <!-- Observed Tool Stack -->
+      <div class="mt-8">
+        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <h3 class="text-lg font-semibold text-white">Observed Sizing, Delivery &amp; Checkout Tool Stack</h3>
+          <p class="text-xs text-[#8D909D]">Visible UI or DOM-detected tools on PDP &amp; cart drawer</p>
+        </div>
+        <div class="mt-4 grid gap-4 md:grid-cols-3">
+          {
+            TOOL_STACK.map((group) => (
+              <div class="rounded-2xl border border-white/10 bg-[#14161C] p-5">
+                <h4 class="font-mono text-xs font-semibold uppercase tracking-wide text-emerald-hi">{group.title}</h4>
+                <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-[#B2B5C0]">
+                  {group.items.map((item) => (
+                    <li>
+                      <strong class="text-white">{item.label}:</strong> {item.brands}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TOP 12 "STEAL THIS PATTERN" SWIPE FILE (WARM CHALK) -->
+  <section id="swipe-file" class="scroll-mt-14 bg-[#F6F6F5] py-12 text-[#0B0C0E] sm:py-16">
+    <div class="mx-auto max-w-[1060px] px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <div class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#065F46]">
+            Part 03 · Hypothesis Backlog
+          </div>
+          <h2 class="mt-1.5 text-2xl font-semibold tracking-[-0.025em] text-[#0B0C0E] sm:text-3xl">
+            Top 12 &ldquo;Steal This Pattern&rdquo; Swipe File
+          </h2>
+        </div>
+        <p class="font-mono text-xs text-[#7B7E88]">Patterns #1 to #12</p>
+      </div>
+      <p class="mt-2 max-w-2xl text-sm text-[#52545C]">
+        High-leverage mobile micro-UX implementations observed across the 50 stores, prioritised for low engineering
+        effort and clear buyer-doubt reduction.
+      </p>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        {
+          SWIPE_CARDS.map((card) => (
+            <article class="rounded-2xl border border-[#0B0C0E]/10 border-t-[3px] border-t-[#065F46] bg-white p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-sm font-bold text-[#0B0C0E]">
+                  <span class="mr-1.5 font-mono text-xs font-medium text-[#7B7E88]">
+                    {String(card.id).padStart(2, '0')}
+                  </span>
+                  {card.brand}
+                </span>
+                <span class="rounded-full border border-[#B8D8C9] bg-[#EBF5F0] px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#064E3B]">
+                  {card.segment}
+                </span>
+              </div>
+              <h3 class="mt-2 text-base font-semibold text-[#0B0C0E]">{card.title}</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-[#52545C]">{card.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. INTERACTIVE 50-BRAND VISUAL WALL & FULL DIRECTORY (WARM CHALK) -->
+  <section id="brands-directory" class="scroll-mt-14 border-t border-[#0B0C0E]/10 bg-[#F6F6F5] py-12 text-[#0B0C0E] sm:py-16">
+    <div class="mx-auto max-w-[1060px] px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <div class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#065F46]">
+            Part 04 · Interactive Reference Directory
+          </div>
+          <h2 class="mt-1.5 text-2xl font-semibold tracking-[-0.025em] text-[#0B0C0E] sm:text-3xl">
+            All 50 Mobile PDP Screens &amp; 15 UX Dimensions
+          </h2>
+        </div>
+        <p class="font-mono text-xs text-[#7B7E88]">Live captures at 390×844</p>
+      </div>
+      <p class="mt-2 max-w-2xl text-sm text-[#52545C]">
+        Filter by brand tier or search by brand name, sizing tool, or pattern. Tap any store to view its mobile PDP
+        screenshot, standout pattern, all 15 dimensions, and direct PDP link.
+      </p>
+
+      <div class="mt-6">
+        <FashionPdpExplorer client:load brands={BRANDS} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. BOTTOM PDF DOWNLOAD & DISCLOSURE BAND (OBSIDIAN) -->
+  <section class="bg-obsidian py-12 text-white sm:py-14">
+    <div class="mx-auto max-w-[1060px] px-4 sm:px-6">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/10 bg-[#14161C] p-6 sm:flex-row sm:items-center sm:p-8">
+        <div>
+          <div class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-emerald-hi">
+            Share With Your Team
+          </div>
+          <h2 class="mt-1.5 text-xl font-semibold text-white sm:text-2xl">
+            Want the offline 6-page PDF for Slack or desktop review?
+          </h2>
+          <p class="mt-1.5 max-w-xl text-sm text-[#A3A6B1]">
+            Includes all 50 mobile PDP screenshots, bar charts, segment playbooks, the Top 12 swipe file, and clickable
+            links to every reviewed store.
+          </p>
+        </div>
+        <a
+          href={REPORT_PDF_URL}
+          download="2026-Fashion-Mobile-PDP-Patterns-50-Brands.pdf"
+          class="btn-emerald shrink-0 rounded-full px-6 py-3.5 text-sm font-semibold"
+        >
+          Download 6-Page PDF ↓
+        </a>
+      </div>
+
+      <p class="mt-6 text-center font-mono text-[11px] text-[#7D818E]">
+        Personal research by Fabian Engeln · AI × Commerce × Growth · Views are my own and do not represent Shopify.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
